@@ -2,7 +2,6 @@ import os
 import glob
 import time
 import subprocess
-import shutil
 import sys
 from mutagen.id3 import ID3, APIC, TIT2, error
 from PIL import Image
@@ -18,9 +17,8 @@ def sanitize_filename(name):
 
 BROWSER = "brave"
 JS_RUNTIME = "node"
-PLAYER_CLIENTS = ["web", "android"]
 MAX_RETRIES = 3
-YT_DLP = shutil.which("yt-dlp") or os.path.join(os.path.dirname(sys.executable), "yt-dlp")
+YT_DLP = [sys.executable, "-m", "yt_dlp"]
 
 def get_video_info(url):
     """
@@ -28,9 +26,9 @@ def get_video_info(url):
     Returns a tuple: (title, channel_name)
     """
     cmd = [
-        YT_DLP,
+        *YT_DLP,
         "--cookies-from-browser", BROWSER,
-        "--js-runtime", JS_RUNTIME,
+        "--js-runtimes", JS_RUNTIME,
         "--print", "%(title)s ||| %(uploader)s",
         url
     ]
@@ -64,13 +62,10 @@ def download_video(url, title, channel, download_root):
     for attempt in range(1, MAX_RETRIES + 1):
         print(f"[*] Download attempt {attempt} of {MAX_RETRIES}...")
 
-        client_arg = ",".join(PLAYER_CLIENTS)
-
         cmd = [
-            YT_DLP,
+            *YT_DLP,
             "--cookies-from-browser", BROWSER,
-            "--js-runtime", JS_RUNTIME,
-            "--extractor-args", f"youtube:player_client={client_arg};remote_ejs=github",
+            "--js-runtimes", JS_RUNTIME,
             "--format", "bestaudio/best",
             "--no-match-filter",
             "--extract-audio", "--audio-format", "mp3", "--audio-quality", "320K",
