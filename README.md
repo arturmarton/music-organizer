@@ -1,6 +1,4 @@
-![music-organizer](https://capsule-render.vercel.app/api?type=rect&color=374151&height=180&text=music-organizer&fontSize=60&fontColor=ffffff)
-
-![version](https://img.shields.io/badge/version-0.1.0-b07b8d.svg?style=flat-square&labelColor=374151)
+![music-organizer](https://artur-banner-generator.vercel.app/?project=music-organizer&version=v0.1.0)
 
 A Linux command-line tool for downloading music and syncing a music library.
 
